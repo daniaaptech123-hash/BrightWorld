@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery | Bright World</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.gallery-header {
+  text-align: center;
+  padding: 70px 10%;
+  background-color: #ffffff;
+}
+
+.gallery-header h1 {
+  font-size: 40px;
+  color: #a02222;
+  margin-bottom: 15px;
+}
+
+.gallery-header p {
+  font-size: 16px;
+  color: #444;
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+/* Gallery Grid */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 50px 10%;
+  background-color: #fff;
+}
+
+/* Gallery Item */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Hover Effects */
+.gallery-item:hover {
+  transform: translateY(-8px);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gallery-header h1 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+<body>
+<!--navbar-->
+<header class="main-header shadow-sm sticky-top">
+  <div class="navbar-top-content">
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="logo">
+          <img src="logo.png" alt="Bright World Logo" class="logo-img">
+          <span>Bright<br><span class="world-text">World</span></span>
+        </div>
+      </div>
+      <div class="navbar-center">
+        <div class="search-bar">
+          <input type="text" placeholder="Search the Store..." class="search-input" id="productSearch" onkeyup="filterProducts()">
+          <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar-right-icons">
+        <a href="signin.html" class="icon-link">
+          <i class="fas fa-user"></i>
+          <span>Sign In</span>
+        </a>
+        <a href="#" class="icon-link cart-link">
+          <i class="fas fa-shopping-cart"></i>
+          <span>My Cart</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div class="navbar-links-bottom">
+    <div class="navbar-links">
+      <a href="index.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <div class="dropdown">
+        <a href="#" class="dropbtn" onclick="toggleDropdown(event)">CATEGORIES <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="bulb.html">Bulbs</a>
+          <a href="spotlight.html">Spot Lights</a>
+          <a href="decorativelight.html">Decoration Lights</a>
+          <a href="smartlight.html">Smart Lights</a>
+          <a href="indoorlight.html">Indoor Lights</a>
+          <a href="outdoorlight.html">Outdoor Lights</a>
+          <a href="lamps.html">LAMPS</a>
+        </div>
+      </div>
+      <a href="gallery.html">GALLERY</a>
+      <a href="queries.html">QUERIES</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="feedback.html">FEEDBACKS</a>
+    </div>
+  </div>
+</header>
+  <!-- Gallery Header -->
+  <section class="gallery-header">
+    <h1>Our Lighting Gallery</h1>
+    <p>Explore our premium lighting collection that adds beauty and brightness to every space.</p>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-container">
+    <div class="gallery-item">
+      <img src="images/12.webp" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/52.jpg" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/9.webp" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/11.jpg "alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/60.jpg" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/26.jpg" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/29.jpg" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/46.webp" alt="">
+    </div>
+    <div class="gallery-item">
+      <img src="images/43.jpg" alt="">
+    </div>
+  </section>
+  <!--footer-->
+<footer class="bw-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h4>BrightWorld</h4>
+        <p>BrightWorld Lights provides modern and stylish lighting solutions to brighten your world.</p>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="queries.html">Queries</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h4>Our Lights</h4>
+        <a href="decorativelight.html">Decor Lights</a>
+        <a href="bulb.html">Bulb LED Lights</a>
+        <a href="outdoorlight.html">Outdoor Lights</a>
+        <a href="indoorlight.html">Indoor Lights</a>
+        <a href="smartlight.html">Smart Lights</a>
+        <a href="spotlight.html">Spotlight Lights</a>
+        <a href="lamps.html">Lamps</a>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h4>Stay Connected</h4>
+        <form class="email-form" onsubmit="goToContact(event)">
+          <input type="email" placeholder="Enter your email address">
+          <button type="submit"><i class="fa fa-search"></i></button>
+        </form>
+        <div class="social-icons mt-3">
+          <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <p class="copyright">© 2025 BrightWorld Lights. All Rights Reserved.</p>
+  </div>
+</footer>
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/jquery-3.7.1.js"></script>
+<script>
+function toggleDropdown(event) {
+    event.preventDefault(); 
+    const openDropdowns = document.getElementsByClassName("dropdown-content show");
+    for (let i = 0; i < openDropdowns.length; i++) {
+      const openDropdown = openDropdowns[i];
+      if (openDropdown !== event.currentTarget.nextElementSibling) {
+        openDropdown.classList.remove('show');
+      }
+    }
+    const dropdownContent = event.currentTarget.nextElementSibling;
+    dropdownContent.classList.toggle("show");
+  }
+
+  window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown-content')) {
+      const dropdowns = document.getElementsByClassName("dropdown-content");
+      for (let i = 0; i < dropdowns.length; i++) {
+        const openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  }
+
+  function goToContact(event) {
+    event.preventDefault();
+    window.location.href = "contactus.html";
+  }
+</script>
+</body>
+</html>

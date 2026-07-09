@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        
+    /*  GENERAL PAGE STYLE  */
+    body{
+        background:linear-gradient(135deg,#fdeff4,#f8f9fa);
+        font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+/*  PAGE HEADING  */
+    h2{
+        font-weight:800;
+        letter-spacing:1px;
+        margin-bottom:40px;
+        color:#a02222;
+    }
+
+    /*  ACCORDION WRAPPER  */
+    .accordion{
+        max-width:900px;
+        margin:auto;
+    }
+
+    /*  ACCORDION ITEM  */
+    .accordion-item{
+        border:none;
+        border-radius:15px !important;
+        margin-bottom:18px;
+        overflow:hidden;
+        box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    /*  ACCORDION BUTTON  */
+    .accordion-button{
+        background:linear-gradient(135deg,#a02222,#6c0d0d);
+        color:white;
+        font-weight:600;
+        padding:18px;
+        font-size:16px;
+    }
+
+    .accordion-button:not(.collapsed){
+        background:linear-gradient(135deg,#a02222,#6c0d0d);
+        color:white;
+        box-shadow:none;
+    }
+
+    .accordion-button:focus{
+        box-shadow:none;
+    }
+
+    /*  ACCORDION BODY  */
+    .accordion-body{
+        background:white;
+        font-size:15px;
+        line-height:1.7;
+        color:#444;
+        padding:20px 25px;
+    }
+
+    .accordion-body strong{
+        color:#a02222;
+        display:block;
+        margin-bottom:6px;
+    }
+    /*SMOOTH ANIMATION FEEL */
+    .accordion-collapse{
+        transition:0.4s ease;
+    }
+
+    /*  MOBILE RESPONSIVE  */
+    @media(max-width:576px){
+        h2{
+            font-size:22px;
+        }
+        .accordion-button{
+            font-size:14px;
+        }
+    }
+    </style>
+</head>
+<body>
+     <!--header-->
+  <header class="main-header shadow-sm sticky-top">
+    <!-- topbar -->
+    <div class="navbar-top-content">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="logo.png" alt="Bright World Logo" class="logo-img">
+                    <span>
+                        Bright<br>
+                        <span class="world-text">World</span>
+                    </span>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search the Store..." class="search-input" id="productSearch" onkeyup="filterProducts()">
+                    <button class="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right-icons">
+                <a href="signin.html" class="icon-link">
+                    <i class="fas fa-user"></i>
+                    <span>Sign In</span>
+                </a>
+                <a href="#" class="icon-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>My Cart</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- navlinks -->
+    <div class="navbar-links-bottom">
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="aboutus.html">ABOUT US</a>
+            <div class="dropdown">
+                <a href="#" class="dropbtn" onclick="toggleDropdown(event)">CATEGORIES <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="bulb.html">Bulbs</a>
+                    <a href="spotlight.html">Spot Lights</a>
+                    <a href="decorativelight.html">Decoration Lights</a>
+                    <a href="smartlight.html">Smart Lights</a>
+                    <a href="indoorlight.html">Indoor Lights</a>
+                    <a href="outdoorlight.html">Outdoor Lights</a>
+                    <a href="lamps.html">LAMPS</a>
+                </div>
+            </div>
+            <a href="gallery.html">GALLERY</a>
+            <a href="queries.html">QUERIES</a>
+            <a href="contactus.html">CONTACT US</a>
+             <a href="feedback.html">FEEDBACKS</a>
+        </div>
+    </div>
+</header>
+<!--Queries-->
+
+<div id="header"></div>
+
+<div class="container-fluid"> 
+
+<!-- FAQs -->
+<div class="row">
+    <div class="col-lg-12 mt-5">
+        <h2 class="text-center">QUERIES</h2>
+
+        <div class="accordion" id="accordionExample">
+
+<!-- Question 1 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+    What is the difference between indoor and outdoor lights?
+    </button>
+  </h2>
+  <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+      Indoor lights are designed for use inside the home, while outdoor lights are weather-resistant and made to withstand rain, dust, and sunlight.
+    </div>
+  </div>
+</div>
+
+<!-- Question 2 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+      What are spotlights used for?
+    </button>
+  </h2>
+  <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+   Spotlights are used to highlight specific areas or objects such as walls, artwork, gardens, or architectural features.
+    </div>
+  </div>
+</div>
+
+<!-- Question 3 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+      Are outdoor lights weatherproof?
+    </button>
+  </h2>
+  <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+     Yes, outdoor lights are specially designed to be water-resistant and durable for all weather conditions.
+    </div>
+  </div>
+</div>
+
+<!-- Question 4 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+      What are smart lights?
+    </button>
+  </h2>
+  <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+   Smart lights are advanced LED lights that can be connected via Wi-Fi or Bluetooth and offer smart control features
+    </div>
+  </div>
+</div>
+
+<!-- Question 5 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+     Can smart lights be controlled with a mobile app or remote?
+    </button>
+  </h2>
+  <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+     Yes, smart lights can be controlled using a mobile app, remote control, or voice assistants like Alexa and Google Assistant
+    </div>
+  </div>
+</div>
+
+<!-- Question 6 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseSix">
+         Where can decorative lights be used?
+    </button>
+  </h2>
+  <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+ Decorative lights are ideal for festivals, weddings, parties, events, and home décor.
+    </div>
+  </div>
+</div>
+
+<!-- Question 7 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseSeven">
+      Do LED lights consume less electricity?
+    </button>
+  </h2>
+  <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+   Yes, LED lights use significantly less electricity compared to traditional bulbs and are highly energy-efficient.
+    </div>
+  </div>
+</div>
+
+<!-- Question 8 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseEight">
+         Are these lights environmentally friendly?
+    </button>
+  </h2>
+  <div id="collapseEight" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+  Yes, LED and smart lights are eco-friendly as they consume less energy and contain fewer harmful materials
+    </div>
+  </div>
+</div>
+
+<!-- Question 9 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseNine">
+       Is installation easy, or do I need an electrician?
+    </button>
+  </h2>
+  <div id="collapseNine" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+   Most lights are easy to install, but some ceiling or outdoor lights may require professional installation.
+    </div>
+  </div>
+</div>
+
+<!-- Question 10 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTen">
+     What is the lifespan and warranty of the lights?
+    </button>
+  </h2>
+  <div id="collapseTen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong></strong>
+   LED lights typically last between 20,000 to 50,000 hours and most products come with a manufacturer warranty.
+    </div>
+  </div>
+</div>
+</div>
+    </div>
+</div>
+</div>
+<!--footer-->
+<footer class="bw-footer">
+
+    <!-- SIMPLE WAVE -->
+    <div class="simple-wave"></div>
+
+    <div class="container">
+        <div class="row">
+
+            <!-- ABOUT -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>BrightWorld</h4>
+                <p>
+                    BrightWorld Lights provides modern and stylish lighting
+                    solutions to brighten your world.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="queries.html">Queries</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Our Lights</h4>
+                <a href="decorativelight.html">Decor Lights</a>
+                <a href="bulb.html">Bulb LED Lights</a>
+                <a href="outdoorlight.html">Outdoor Lights</a>
+                <a href="indoorlight.html">Indoor Lights</a>
+                <a href="smartlight.html">Smart Lights</a>
+                <a href="spotlight.html">Spotlight Lights</a>
+                <a href="lamps.html">Lamps</a>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Stay Connected</h4>
+
+                <form class="email-form" onsubmit="goToContact(event)">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </form>
+
+                <div class="social-icons mt-3">
+                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+        <p class="copyright">
+            © 2025 BrightWorld Lights. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/jquery-3.7.1.js"></script>
+<script>
+  // --- Dropdown Toggle Function ---
+  function toggleDropdown(event) {
+      event.preventDefault(); 
+      
+      const openDropdowns = document.getElementsByClassName("dropdown-content show");
+      for (let i = 0; i < openDropdowns.length; i++) {
+          const openDropdown = openDropdowns[i];
+          if (openDropdown !== event.currentTarget.nextElementSibling) {
+              openDropdown.classList.remove('show');
+          }
+      }
+      
+      const dropdownContent = event.currentTarget.nextElementSibling;
+      dropdownContent.classList.toggle("show");
+  }
+
+  // Close the dropdown if the  clicks outside of it
+  window.onclick = function(event) {
+      if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown-content')) {
+          const dropdowns = document.getElementsByClassName("dropdown-content");
+          for (let i = 0; i < dropdowns.length; i++) {
+              const openDropdown = dropdowns[i];
+              if (openDropdown.classList.contains('show')) {
+                  openDropdown.classList.remove('show');
+              }
+          }
+      }
+  }
+    // -- Footer
+function goToContact(event) {
+    event.preventDefault();
+    window.location.href = "contactus.html";
+}
+  </script>
+</body>
+</html>

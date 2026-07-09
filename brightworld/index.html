@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright World Lighting - Home</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /*  New Color Variables  */
+:root { 
+    --bw-primary-color: #a02222; 
+    --bw-dark-text: #222;
+    --bw-light-tint: #fff5f5; 
+}
+
+/* --- Base Styles --- */
+.bright-world-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Arial', sans-serif; 
+    text-align: center;
+}
+
+.bw-style-lined {
+    /* Background */
+    background: var(--bw-light-tint); 
+    color: var(--bw-dark-text); 
+    padding: 60px 20px;
+    position: relative;
+}
+
+/* --- Typography & Titles --- */
+.bw-tag {
+    display: block;
+    color: var(--bw-primary-color); 
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.bw-title {
+    color: var(--bw-dark-text);
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.bw-desc {
+    color: #555;
+    margin-bottom: 50px;
+    font-size: 18px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+/* --- Features Layout  */
+.bw-lined-flow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.bw-lined-card {
+    background: #ffffff;
+    padding: 30px;
+    text-align: left;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--bw-primary-color);
+    transition: all 0.3s ease;
+}
+
+.bw-lined-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: #d63d3d; 
+}
+
+/*  Numbering Style  */
+.bw-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--bw-primary-color); 
+    opacity: 0.7;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.bw-lined-card .bw-card-title {
+    font-size: 20px;
+    color: var(--bw-dark-text);
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.bw-lined-card p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.5;
+}
+/* --- Responsive adjustments --- */
+@media (max-width: 1024px) {
+    /* Tablet: 2 columns */
+    .bw-lined-flow {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 650px) {
+    /* Mobile: 1 column */
+    .bw-title {
+        font-size: 32px;
+    }
+    .bw-lined-flow {
+        grid-template-columns: 1fr;
+    }
+}
+/*brand section*/
+body{
+  margin:0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background:#fff;
+}
+
+/* ===== BRAND SECTION ===== */
+.brands-section{
+  padding:70px 8%;
+  background:#fafafa;
+  text-align:center;
+}
+
+.brands-section h2{
+  font-size:34px;
+  color:#a02222;
+  margin-bottom:12px;
+}
+
+.brands-section p{
+  color:#666;
+  font-size:15px;
+}
+
+.brands-container{
+  margin-top:45px;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:22px;
+}
+
+/* ===== BRAND BOX ===== */
+.brand-box{
+  position:relative;
+  height:120px;
+  border-radius:14px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:.35s ease;
+}
+
+/* IMAGE FULL COVER */
+.brand-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s ease;
+}
+
+/* OVERLAY */
+.brand-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(160,34,34,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:15px;
+  font-weight:600;
+  opacity:0;
+  transition:.35s;
+}
+
+/* HOVER EFFECTS */
+.brand-box:hover img{
+  transform:scale(1.1);
+}
+
+.brand-box:hover .brand-overlay{
+  opacity:1;
+}
+
+.brand-box:hover{
+  transform:translateY(-8px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+  .brands-container{ grid-template-columns:repeat(3,1fr); }
+}
+
+@media(max-width:576px){
+  .brands-container{ grid-template-columns:repeat(2,1fr); }
+}
+/* full  star color */
+.stars {
+    color: #ffc107; 
+    font-size: 18px;
+    display: inline-block;
+}
+
+/* Half star */
+.half-star {
+    position: relative;
+    display: inline-block;
+    color: #e4e4e4; 
+}
+
+.half-star::before {
+    content: "★"; 
+    position: absolute;
+    left: 0;
+    width: 50%; 
+    overflow: hidden;
+    color: #ffc107; 
+}
+#topBtn{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #a02222;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+#topBtn:hover{
+  background: #7d1919;
+  transform: translateY(-4px);
+}
+/* PAGE LOADER */
+#loader{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+#loader{
+  transition: opacity 0.5s ease;
+}
+.spinner{
+  width: 60px;
+  height: 60px;
+  border: 6px solid #eee;
+  border-top: 6px solid #a02222;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin{
+  0%{ transform: rotate(0deg); }
+  100%{ transform: rotate(360deg); }
+}
+.newsletter-highlight{
+  padding: 60px 20px;
+  background: linear-gradient(
+    to right,
+    rgba(160,34,34,0.06),
+    rgba(160,34,34,0)
+  );
+}
+
+.nl-box{
+  max-width: 950px;
+  margin: auto;
+  padding: 35px 30px;
+  background: #fff;
+  border-radius: 14px;
+  border-left: 5px solid #a02222;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.nl-text h4{
+  font-size: 22px;
+  color: #a02222;
+  margin-bottom: 6px;
+}
+
+.nl-text p{
+  font-size: 14px;
+  color: #666;
+}
+
+.nl-form{
+  display: flex;
+  gap: 10px;
+}
+
+.nl-form input{
+  width: 250px;
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.nl-form input:focus{
+  border-color: #a02222;
+  box-shadow: 0 0 0 3px rgba(160,34,34,0.15);
+}
+
+.nl-form button{
+  padding: 12px 22px;
+  background: #a02222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nl-form button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(160,34,34,0.25);
+}
+
+#newsletterMsg{
+  display: block;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: rgb(13, 21, 13);
+}
+  </style>
+</head>
+<body>
+    <!-- PAGE LOADER -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+  <!--header-->
+  <header class="main-header shadow-sm sticky-top">
+    <!-- topbar -->
+    <div class="navbar-top-content">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="logo.png" alt="Bright World Logo" class="logo-img">
+                    <span>
+                        Bright<br>
+                        <span class="world-text">World</span>
+                    </span>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search the Store..." class="search-input" id="productSearch" onkeyup="filterProducts()">
+                    <button class="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right-icons">
+                <a href="signin.html" class="icon-link">
+                    <i class="fas fa-user"></i>
+                    <span>Sign In</span>
+                </a>
+                <a href="#" class="icon-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>My Cart</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- navlinks -->
+    <div class="navbar-links-bottom">
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="aboutus.html">ABOUT US</a>
+            <div class="dropdown">
+                <a href="#" class="dropbtn" onclick="toggleDropdown(event)">CATEGORIES <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="bulb.html">Bulbs</a>
+                    <a href="spotlight.html">Spot Lights</a>
+                    <a href="decorativelight.html">Decoration Lights</a>
+                    <a href="smartlight.html">Smart Lights</a>
+                    <a href="indoorlight.html">Indoor Lights</a>
+                    <a href="outdoorlight.html">Outdoor Lights</a>
+                     <a href="lamps.html">Lamps</a>
+                </div>
+            </div>
+            <a href="gallery.html">GALLERY</a>
+            <a href="queries.html">QUERIES</a>
+            <a href="contactus.html">CONTACT US</a>
+             <a href="feedback.html">FEEDBACKS</a>
+        </div>
+    </div>
+</header>
+<div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <div class="slider-overlay">
+        <h1>Brighten Your Space</h1>
+        <p>Modern, stylish and energy-efficient lighting solutions</p>
+      </div>
+      <img src="images/99.jpg" class="d-block w-100 slider-img" alt="Lighting Product 1">
+    </div>
+
+    <div class="carousel-item">
+      <div class="slider-overlay">
+        <h1>Smart Lighting</h1>
+        <p>Perfect lighting for every environment</p>
+      </div>
+      <img src="images/98.png" class="d-block w-100 slider-img" alt="Lighting Product 2">
+    </div>
+
+    <div class="carousel-item">
+      <div class="slider-overlay">
+        <h1>Lighting That Inspires</h1>
+        <p>Premium lights for modern living</p>
+      </div>
+      <img src="images/3.webp" class="d-block w-100 slider-img" alt="Lighting Product 3">
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!--cards-->
+<div class="container my-5">
+    <h2 class="text-center mb-4" style="color: #a02222; font-weight: 700;"> FEATURED SPOTLIGHTS & BULBS </h2>
+
+    <!-- <div class="row g-4" id="productGrid">
+        
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="CYLINDIRICAL COB SPOTLIGHT" data-price="RS. 67,999" data-img="images/4.jpg">
+                <img src="images/4.jpg" class="card-img-top" alt="CYLINDIRICAL COB SPOTLIGHT">
+                <div class="card-body text-center">
+                    <p class="card-title">CYLINDIRICAL COB SPOTLIGHT</p>
+                    <p class="card-price">RS. 67,999</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="ORBIX SPOTLIGHT" data-price="RS. 67,199" data-img="images/5.jpg">
+                <img src="images/5.jpg" class="card-img-top" alt="ORBIX SPOTLIGHT">
+                <div class="card-body text-center">
+                    <p class="card-title">ORBIX SPOTLIGHT</p>
+                    <p class="card-price">RS. 67,199</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="HANGING SPOTLIGHT" data-price="RS. 78,899" data-img="images/6.jpg">
+                <img src="images/6.jpg" class="card-img-top" alt="HANGING SPOTLIGHT">
+                <div class="card-body text-center">
+                    <p class="card-title">HANGING SPOTLIGHT</p>
+                    <p class="card-price">RS. 78,899</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="LED LIGHT BULB" data-price="RS. 9,899" data-img="images/7.jpg">
+                <img src="images/7.jpg" class="card-img-top" alt="LED LIGHT BULB">
+                <div class="card-body text-center">
+                    <p class="card-title">LED LIGHT BULB</p>
+                    <p class="card-price">RS. 9,899</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="DECORATIVE LED LIGHT BULB" data-price="RS. 56,899" data-img="images/8.jpg"> 
+                <img src="images/8.jpg" class="card-img-top" alt="DECORATIVE LED LIGHT BULB"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">DECORATIVE LED LIGHT BULB</p> 
+                    <p class="card-price">RS. 56,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="OSRAM LED LIGHT BULB" data-price="RS. 8,899" data-img="images/9.webp"> 
+                <img src="images/9.webp" class="card-img-top" alt="OSRAM LED LIGHT BULB"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">OSRAM LED LIGHT BULB</p> 
+                    <p class="card-price">RS. 8,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+
+    </div> 
+     -->
+
+    <div class="row" id="productGrid">
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div 
+                class="card" 
+                data-title="CYLINDIRICAL COB SPOTLIGHT" 
+                data-price="RS. 67,999" 
+                data-img="images/4.jpg">
+                <div class="ribbon">Best Sale</div>
+                <img src="images/4.jpg" class="card-img-top" alt="CYLINDIRICAL COB SPOTLIGHT">
+                <div class="card-body text-center">
+                    <p class="card-title">CYLINDIRICAL COB SPOTLIGHT</p>
+                          <div class="stars">★★★★★</div>
+                    <p class="card-price">RS. 67,999</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="ORBIX SPOTLIGHT" data-price="RS. 67,199" data-img="images/5.jpg">
+                <img src="images/5.jpg" class="card-img-top" alt="ORBIX SPOTLIGHT">
+                <div class="card-body text-center">
+                    <p class="card-title">ORBIX SPOTLIGHT</p>
+                          <div class="stars">★★★★★</div>
+                    <p class="card-price">RS. 67,199</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="HANGING SPOTLIGHT" data-price="RS. 78,899" data-img="images/6.jpg">
+                <img src="images/6.jpg" class="card-img-top" alt="HANGING SPOTLIGHT">
+                <div class="card-body text-center">
+                    <p class="card-title">HANGING SPOTLIGHT</p>
+                     <div class="stars">
+                     ★★★★<span class="half-star">★</span> 
+                     <span class="rating-text">(4.5)</span>
+                 </div>    
+                    <p class="card-price">RS. 78,899</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">
+            <div class="card" data-title="LED LIGHT BULB" data-price="RS. 9,899" data-img="images/7.jpg">
+                <img src="images/7.jpg" class="card-img-top" alt="LED LIGHT BULB">
+                <div class="card-body text-center">
+                    <p class="card-title">LED LIGHT BULB</p>
+                          <div class="stars">★★★★★</div>
+                    <p class="card-price">RS. 9,899</p>
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="DECORATIVE LED LIGHT BULB" data-price="RS. 56,899" data-img="images/8.jpg">
+                <div class="ribbon">Best Sale</div> 
+                <img src="images/8.jpg" class="card-img-top" alt="DECORATIVE LED LIGHT BULB"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">DECORATIVE LED LIGHT BULB</p>
+                          <div class="stars">★★★★★</div> 
+                    <p class="card-price">RS. 56,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="OSRAM LED LIGHT BULB" data-price="RS. 8,899" data-img="images/9.webp">
+                <div class="ribbon">Best Sale</div> 
+                <img src="images/9.webp" class="card-img-top" alt="OSRAM LED LIGHT BULB"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">OSRAM LED LIGHT BULB</p> 
+                          <div class="stars">
+                      ★★★★<span class="half-star">★</span> 
+                      <span class="rating-text">(4.5)</span>
+                  </div>
+                    <p class="card-price">RS. 8,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+    </div>
+    <h2 class="text-center my-4 pt-3" style="color: #000; font-weight: 700; border-top: 2px solid #eee;"> NEW ARRIVALS: SMART & DECORATIVE </h2>
+
+    <div class="row g-4" id="productGrid2"> 
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="SMART LED LIGHT" data-price="RS. 28,999" data-img="images/10.webp"> 
+                <img src="images/10.webp" class="card-img-top" alt="SMART LED LIGHT"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">SMART LED LIGHT</p>
+                          <div class="stars">★★★★★</div> 
+                    <p class="card-price">RS. 28,999</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="BEDROOM SMART LIGHT" data-price="RS. 25,899" data-img="images/11.jpg">
+                <div class="ribbon">Best Sale</div> 
+                <img src="images/11.jpg" class="card-img-top" alt="BEDROOM SMART LIGHT"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">BEDROOM SMART LIGHT</p>
+                      <div class="stars">
+                       ★★★★<span class="half-star">★</span> 
+                       <span class="rating-text">(4.5)</span>
+                   </div> 
+                    <p class="card-price">RS. 25,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="LUCANDE SMART LED CEILING LIGHT" data-price="RS. 78,299" data-img="images/12.webp"> 
+                <img src="images/12.webp" class="card-img-top" alt="LUCANDE SMART LED CEILING LIGHT"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">LUCANDE SMART LED CEILING LIGHT</p>
+                          <div class="stars">★★★★★</div> 
+                    <p class="card-price">RS. 78,299</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item">   
+            <div class="card" data-title="WALL DECORATIVE LIGHT" data-price="RS. 23,899" data-img="images/13.jpg"> 
+                <img src="images/13.jpg" class="card-img-top" alt="WALL DECORATIVE LIGHT">
+              
+                <div class="card-body text-center"> 
+                    <p class="card-title">WALL DECORATIVE LIGHT</p>
+                      <div class="stars">
+                      ★★★★<span class="half-star">★</span> 
+                      <span class="rating-text">(4.5)</span>
+                     </div>  
+                    <p class="card-price">RS. 23,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+                </div> 
+            </div> 
+        </div> 
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="FAIRY WALL DECORATIVE LIGHT" data-price="RS. 10,899" data-img="images/14.webp"> 
+                  <div class="ribbon">Best Sale</div>
+                <img src="images/14.webp" class="card-img-top" alt="FAIRY WALL DECORATIVE LIGHT"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">FAIRY WALL DECORATIVE LIGHT</p> 
+                         <div class="stars">★★★★★</div>  
+                    <p class="card-price">RS. 10,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+
+        <div class="col-lg-4 col-md-6 col-sm-12 product-item"> 
+            <div class="card" data-title="MODERN WALL DECORATIVE LIGHT" data-price="RS. 18,899" data-img="images/15.webp"> 
+                <img src="images/15.webp" class="card-img-top" alt="MODERN WALL DECORATIVE LIGHT"> 
+                <div class="card-body text-center"> 
+                    <p class="card-title">MODERN WALL DECORATIVE LIGHT</p> 
+                        <div class="stars">★★★★★</div> 
+                    <p class="card-price">RS. 18,899</p> 
+                    <button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button> 
+                </div> 
+            </div> 
+        </div> 
+    </div>
+</div>
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border-radius:15px;">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Product Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body text-center">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img id="modalImage" src="" class="img-fluid rounded" alt="Product Image" style="max-height: 300px; object-fit: cover; width: 100%;">
+                    </div>
+                    <div class="col-md-6 text-start">
+                        <h4 id="modalHeading" class="mb-3 mt-3 mt-md-0" style="color: #a02222; font-weight: bold;">Product Name</h4>
+                        <p>This product is made with high-quality materials, blending modern design with durability. Perfect for your home or office lighting needs.</p>
+                        <p>
+                            <span class="fw-bold">Category:</span> <span id="modalCategory"></span>
+                        </p>
+                        <h5 class="fw-bold text-danger mt-4">Price: <span id="modalPrice"></span></h5>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button class="btn add-to-cart-btn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--brands section-->
+<section class="brands-section">
+  <h2>Our Trusted Brands</h2>
+  <p>Partnering with leading lighting brands worldwide</p>
+
+  <div class="brands-container">
+
+    <div class="brand-box">
+      <img src="images/101.png">
+      <div class="brand-overlay">Premium Lighting</div>
+    </div>
+
+    <div class="brand-box">
+      <img src="images/102.png">
+      <div class="brand-overlay">Modern Design</div>
+    </div>
+
+    <div class="brand-box">
+      <img src="images/103.png">
+      <div class="brand-overlay">LED Solutions</div>
+    </div>
+
+    <div class="brand-box">
+      <img src="images/104.png">
+      <div class="brand-overlay">Smart Lights</div>
+    </div>
+
+    <div class="brand-box">
+      <img src="images/105.png">
+      <div class="brand-overlay">Outdoor Systems</div>
+    </div>
+
+    <div class="brand-box">
+      <img src="images/106.jpg">
+      <div class="brand-overlay">Luxury Interiors</div>
+    </div>
+
+  </div>
+</section>
+<!--advertise section-->
+<section class="bright-world-section bw-style-lined">
+
+    <div class="bw-theme-bg-overlay"></div> 
+
+    <span class="bw-tag">BECAUSE YOU DESERVE BETTER</span>
+    <h2 class="bw-title"> Bright World: Lighting Up Your World</h2>
+    <p class="bw-desc">
+        Bright World delivers modern, reliable, and innovative lighting solutions designed to elevate your space with unmatched efficiency, style, and personalized illumination.
+    </p>
+      <div class="bw-lined-flow">
+     <div class="bw-lined-card">
+       
+            <h4 class="bw-card-title">Dynamic Smart Control</h4>
+            <p>Full control over brightness and color, allowing you to set the perfect mood for any moment, right from your phone.</p>
+        </div>
+        <div class="bw-lined-card">
+          
+            <h4 class="bw-card-title">Ultra-Efficient LED Technology</h4>
+            <p>Save significantly on energy bills with long-lasting, high-performance LED systems that maximize output with minimal power.</p>
+        </div>
+        <div class="bw-lined-card">
+
+            <h4 class="bw-card-title">True Color Rendering (CRI)</h4>
+            <p>Experience colors exactly as they should be seen. Our high CRI lighting brings out the true vibrancy of your space.</p>
+        </div>
+        <div class="bw-lined-card">
+       
+            <h4 class="bw-card-title">Seamless, Minimalist Design</h4>
+            <p>Sleek, low-profile fixtures that blend perfectly into your architecture, adding elegance without clutter.</p>
+        </div>
+        <div class="bw-lined-card">
+          
+            <h4 class="bw-card-title">Trusted Durability & Warranty</h4>
+            <p>Built to last, our products come with extensive warranties, guaranteeing reliability and consistency for years.</p>
+        </div>
+        <div class="bw-lined-card">
+           
+            <h4 class="bw-card-title">Eye Comfort & Flicker-Free</h4>
+            <p>Lighting designed to reduce eye strain, providing a stable, comfortable, and soothing environment for work or relaxation.</p>
+        </div>
+</div>
+</section>
+ <section class="newsletter-highlight">
+  <div class="nl-box">
+<div class="nl-text">
+      <h4>Get updates you’ll love</h4>
+      <p>New products, offers & lighting tips — no spam.</p>
+    </div>
+<form id="newsletterForm" class="nl-form">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+</div>
+<span id="newsletterMsg"></span>
+</section>
+<!--footer-->
+<footer class="bw-footer">
+<!-- SIMPLE WAVE -->
+    <div class="simple-wave"></div>
+
+    <div class="container">
+        <div class="row">
+<!-- ABOUT -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>BrightWorld</h4>
+                <p>
+                    BrightWorld Lights provides modern and stylish lighting
+                    solutions to brighten your world.
+                </p>
+            </div>
+ <!-- QUICK LINKS -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="queries.html">Queries</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+<!-- SERVICES -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Our Lights</h4>
+                <a href="decorativelight.html">Decor Lights</a>
+                <a href="bulb.html">Bulb LED Lights</a>
+                <a href="outdoorlight.html">Outdoor Lights</a>
+                <a href="indoorlight.html">Indoor Lights</a>
+                <a href="smartlight.html">Smart Lights</a>
+                <a href="spotlight.html">Spotlight Lights</a>
+                <a href="lamps.html">Lamps</a>
+            </div>
+<!-- SEARCH -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Stay Connected</h4>
+<form class="email-form" onsubmit="goToContact(event)">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">
+                        <i class="fa fa-search"></i> 
+                    </button>
+                </form>
+<div class="social-icons mt-3">
+                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+        <p class="copyright">
+            © 2025 BrightWorld Lights. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+<!-- SCROLL TO TOP BUTTON -->
+<button id="topBtn" title="Go to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/jquery-3.7.1.js"></script>
+<script>
+    // --- Dropdown Toggle Function ---
+    function toggleDropdown(event) {
+        event.preventDefault(); 
+        
+        const openDropdowns = document.getElementsByClassName("dropdown-content show");
+        for (let i = 0; i < openDropdowns.length; i++) {
+            const openDropdown = openDropdowns[i];
+            if (openDropdown !== event.currentTarget.nextElementSibling) {
+                openDropdown.classList.remove('show');
+            }
+        }
+        
+        const dropdownContent = event.currentTarget.nextElementSibling;
+        dropdownContent.classList.toggle("show");
+    }
+
+    // Close the dropdown if the  clicks outside of it
+    window.onclick = function(event) {
+        if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown-content')) {
+            const dropdowns = document.getElementsByClassName("dropdown-content");
+            for (let i = 0; i < dropdowns.length; i++) {
+                const openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+// --- Helper function to guess a category from the title for the modal 
+    function getCategoryFromTitle(title) {
+        const lowerTitle = title.toLowerCase();
+        if (lowerTitle.includes("bulb")) return "Bulbs";
+        if (lowerTitle.includes("smart")) return "Smart Lights";
+         if (lowerTitle.includes("indoor")) return "Indoor Lights";
+          if (lowerTitle.includes("outdoor")) return "Outdoor Lights";
+           if (lowerTitle.includes("lamps")) return "Lamps";
+        if (lowerTitle.includes("decorative") || lowerTitle.includes("fairy") || lowerTitle.includes("wall")) return "Decoration Lights";
+        return "General Lighting";
+    }
+//--content loader
+    function loadModalContent(buttonElement) {
+        const card = buttonElement.closest('.card');
+        if (!card) return; 
+
+        const title = card.getAttribute('data-title');
+        const price = card.querySelector('.card-price').textContent; 
+        const imageSrc = card.getAttribute('data-img');
+
+        const categoryPlaceholder = getCategoryFromTitle(title); 
+
+        document.getElementById('modalTitle').textContent = title + " - Details";
+        document.getElementById('modalHeading').textContent = title;
+        document.getElementById('modalCategory').textContent = categoryPlaceholder; 
+        document.getElementById('modalPrice').textContent = price;
+        document.getElementById('modalImage').src = imageSrc;
+    }
+
+    // --- product searching 
+    function filterProducts() {
+        const input = document.getElementById('productSearch');
+        const filter = input.value.toUpperCase().trim(); 
+        
+        const items = document.querySelectorAll('#productGrid .product-item, #productGrid2 .product-item');
+
+        for (let i = 0; i < items.length; i++) {
+            const itemDiv = items[i];
+            const card = itemDiv.querySelector('.card');
+            if (card) { 
+                const titleElement = card.querySelector('.card-title');
+
+                if (titleElement) {
+                    const titleText = titleElement.textContent || titleElement.innerText;
+
+                    if (filter === "" || titleText.toUpperCase().indexOf(filter) > -1) {
+                        itemDiv.style.display = ""; 
+                    } else {
+                        itemDiv.style.display = "none"; 
+                    }
+                }
+            } else {
+                itemDiv.style.display = "none";
+            }
+        }
+    }
+    // -- Footer
+function goToContact(event) {
+    event.preventDefault();
+    window.location.href = "contactus.html";
+}
+  const topBtn = document.getElementById("topBtn");
+
+  window.onscroll = function(){
+    if(document.documentElement.scrollTop > 200){
+      topBtn.style.display = "flex";
+    }else{
+      topBtn.style.display = "none";
+    }
+  };
+
+  topBtn.onclick = function(){
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
+
+  window.addEventListener("load", function () {
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+      loader.style.opacity = "0";
+
+      setTimeout(() => {
+        loader.style.display = "none";
+      }, 500);
+
+    }, 1000); 
+  });
+  document.getElementById("newsletterForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("newsletterMsg").innerText =
+      "✓ Subscribed successfully!";
+    this.reset();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root{
+  --primary:#a02222;
+  --bg:#fdf2f2;
+  --card-bg:#fff;
+  --text:#1c1c1c;
+  --muted:#555;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Manrope', sans-serif;
+}
+body{
+  background:linear-gradient(120deg, #fef6f6, #ffecec);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+/* FEEDBACK CONTAINER */
+.feedback-container{
+  background:var(--card-bg);
+  border-radius:25px;
+  padding:40px 30px;
+  max-width:600px;
+  width:90%;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  border-top:6px solid var(--primary);
+  position:relative;
+  overflow:hidden;
+  transition:0.3s;
+}
+.feedback-container:hover{
+  transform:translateY(-5px);
+  box-shadow:0 25px 60px rgba(0,0,0,0.15);
+}
+/* FORM HEADER */
+.feedback-container h2{
+  color:var(--primary);
+  font-size:28px;
+  text-align:center;
+  margin-bottom:10px;
+}
+.feedback-container p{
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+}
+/* ALERT */
+.alert{
+  display:none;
+  text-align:center;
+  background:#e7f8ef;
+  color:rgb(40, 32, 32);
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:20px;
+  font-size:14px;
+}
+/* FORM FIELDS */
+.form-group{
+  position:relative;
+  margin-bottom:20px;
+}
+.input, textarea{
+  width:100%;
+  padding:14px 14px 14px 14px;
+  font-size:14px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  outline:none;
+  background:#fff;
+  transition:0.3s;
+}
+input:focus, textarea:focus{
+  border-color:var(--primary);
+}
+/* FLOATING LABEL */
+label{
+  position:absolute;
+  top:14px;
+  left:16px;
+  color:#aaa;
+  font-size:13px;
+  pointer-events:none;
+  transition:0.3s;
+}
+input:focus + label,
+input:not(:placeholder-shown) + label,
+textarea:focus + label,
+textarea:not(:placeholder-shown) + label{
+  top:-10px;
+  left:12px;
+  font-size:12px;
+  color:var(--primary);
+  background:var(--card-bg);
+  padding:0 4px;
+}
+/* BUTTON */
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:var(--primary);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  transform:translateY(-3px);
+  opacity:0.9;
+}
+/* RESPONSIVE */
+@media(max-width:500px){
+  .feedback-container{
+    padding:30px 20px;
+  }
+}
+body {
+      font-family: sans-serif;
+      background-color: white;
+      margin: 0;
+      padding: 20px;
+}
+.reviews-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+}
+
+.section-title {
+      color: #a02222; 
+      font-size: 2.5em;
+      font-weight: bold;
+      margin-top: 50px;
+      margin-bottom: 40px;
+}
+
+.review-cards {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+}
+
+.review-card {
+      background-color: white;
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: calc(33% - 40px); 
+      min-width: 250px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid transparent; 
+}
+.review-card:hover {
+    border: 2px solid #a02222; 
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); 
+}
+.stars {
+    color: gold; 
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.reviewer-name {
+    color: #a02222; 
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.review-text {
+    color: #444;
+    font-size: 1em;
+    line-height: 1.5;
+}
+/* Responsive adjustments */
+@media (max-width: 900px) {
+.review-card {
+    width: calc(50% - 40px); 
+  }
+}
+@media (max-width: 600px) {
+  .review-card {
+  width: 100%; 
+  }
+}
+  </style>
+</head>
+<body>
+<!--header-->
+<header class="main-header shadow-sm sticky-top">
+  <!-- topbar -->
+  <div class="navbar-top-content" style="margin-bottom:30px;">
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="logo">
+          <img src="logo.png" alt="Bright World Logo" class="logo-img">
+          <span>Bright<br><span class="world-text">World</span></span>
+        </div>
+      </div>
+      <div class="navbar-center">
+        <div class="search-bar">
+          <input type="text" placeholder="Search the Store..." class="search-input" id="productSearch" onkeyup="filterProducts()">
+          <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar-right-icons">
+        <a href="signin.html" class="icon-link"><i class="fas fa-user"></i><span>Sign In</span></a>
+        <a href="#" class="icon-link cart-link"><i class="fas fa-shopping-cart"></i><span>My Cart</span></a>
+      </div>
+    </nav>
+  </div>
+  <!-- navlinks -->
+  <div class="navbar-links-bottom" style="margin-bottom:40px;">
+    <div class="navbar-links">
+      <a href="index.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <div class="dropdown">
+        <a href="#" class="dropbtn" onclick="toggleDropdown(event)">CATEGORIES <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="bulb.html">Bulbs</a>
+          <a href="spotlight.html">Spot Lights</a>
+          <a href="decorativelight.html">Decoration Lights</a>
+          <a href="smartlight.html">Smart Lights</a>
+          <a href="indoorlight.html">Indoor Lights</a>
+          <a href="outdoorlight.html">Outdoor Lights</a>
+          <a href="lamps.html">LAMPS</a>
+        </div>
+      </div>
+      <a href="gallery.html">GALLERY</a>
+      <a href="queries.html">QUERIES</a>
+      <a href="contactus.html">CONTACT US</a>
+       <a href="feedback.html">FEEDBACKS</a>
+    </div>
+  </div>
+</header>
+
+<!-- Feedback Form -->
+<div class="feedback-container" style="margin-top:50px; margin-bottom:50px;">
+  <div class="alert" id="alert">Thank you! Your feedback has been submitted.</div>
+  
+  <h2>Feedback Form</h2>
+  <p>We appreciate your feedback to make Bright World even better!</p>
+
+  <form onsubmit="submitFeedback(event)">
+    <div class="form-group">
+      <input class="input" type="text" id="fname" placeholder=" " required>
+      <label for="fname">First Name</label>
+    </div>
+    <div class="form-group">
+      <input class="input" type="text" id="lname" placeholder=" " required>
+      <label for="lname">Last Name</label>
+    </div>
+    <div class="form-group">
+      <input class="input" type="email" id="email" placeholder=" " required>
+      <label for="email">Email Address</label>
+    </div>
+    <div class="form-group">
+      <textarea id="message" placeholder=" " required></textarea>
+      <label for="message">Your Feedback</label>
+    </div>
+    <button type="submit">Submit Feedback</button>
+  </form>
+</div>
+<div class="reviews-container">
+    <h2 class="section-title">CUSTOMER REVIEWS</h2>
+    
+    <div class="review-cards">
+        
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <div class="reviewer-name">Ayesha Khan</div>
+            <div class="review-text">Beautiful lights with amazing quality. Highly recommended!</div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <div class="reviewer-name">Sara Ahmed</div>
+            <div class="review-text">Design and durability are perfect. Totally worth it.</div>
+        </div>
+
+        <div class="review-card highlight">
+            <div class="stars">★★★★★</div>
+            <div class="reviewer-name">Hina Malik</div>
+            <div class="review-text">Very stylish and comfortable. Customer support was helpful.</div>
+        </div>
+
+    </div>
+</div>
+<!-- Footer -->
+<footer class="bw-footer" style="margin-top:50px;">
+ <!-- SIMPLE WAVE -->
+    <div class="simple-wave"></div>
+
+    <div class="container">
+        <div class="row">
+
+            <!-- ABOUT -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>BrightWorld</h4>
+                <p>
+                    BrightWorld Lights provides modern and stylish lighting
+                    solutions to brighten your world.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="queries.html">Queries</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Our Lights</h4>
+                <a href="decorativelight.html">Decor Lights</a>
+                <a href="bulb.html">Bulb LED Lights</a>
+                <a href="outdoorlight.html">Outdoor Lights</a>
+                <a href="indoorlight.html">Indoor Lights</a>
+                <a href="smartlight.html">Smart Lights</a>
+                <a href="spotlight.html">Spotlight Lights</a>
+                <a href="lamps.html">Lamps</a>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Stay Connected</h4>
+
+                <form class="email-form" onsubmit="goToContact(event)">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </form>
+
+                <div class="social-icons mt-3">
+                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+<hr>
+        <p class="copyright">
+            © 2025 BrightWorld Lights. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<script>
+function submitFeedback(e){
+  e.preventDefault();
+  const alertBox = document.getElementById("alert");
+  alertBox.style.display = "block";
+  setTimeout(()=> alertBox.style.display="none", 3000);
+}
+
+// Dropdown toggle
+function toggleDropdown(event) {
+  event.preventDefault(); 
+  const openDropdowns = document.getElementsByClassName("dropdown-content show");
+  for (let i = 0; i < openDropdowns.length; i++) {
+    const openDropdown = openDropdowns[i];
+    if (openDropdown !== event.currentTarget.nextElementSibling) {
+      openDropdown.classList.remove('show');
+    }
+  }
+  const dropdownContent = event.currentTarget.nextElementSibling;
+  dropdownContent.classList.toggle("show");
+}
+
+window.onclick = function(event) {
+  if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown-content')) {
+    const dropdowns = document.getElementsByClassName("dropdown-content");
+    for (let i = 0; i < dropdowns.length; i++) {
+      const openDropdown = dropdowns[i];
+      if (openDropdown.classList.contains('show')) {
+        openDropdown.classList.remove('show');
+      }
+    }
+  }
+}
+
+function goToContact(event) {
+  event.preventDefault();
+  window.location.href = "contactus.html";
+}
+</script>
+</body>
+</html>

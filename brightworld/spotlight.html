@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightWorld</title>
+
+<link rel="stylesheet" href="css/bootstrap.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{ --theme:#a02222; }
+
+.section-title{
+    text-align:center;
+    color:var(--theme);
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+/* PRODUCT CARD */
+.card{
+    border:2px solid transparent;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,.12);
+    transition:all .4s ease;
+    overflow:hidden;
+}
+.card:hover{
+    border-color:var(--theme);
+    transform:translateY(-8px);
+}
+.card-img-top{
+    height:260px;
+    object-fit:cover;
+}
+.card-title{ font-weight:600; }
+.card-price{
+    color:var(--theme);
+    font-weight:700;
+}
+.buy-btn{
+    background:var(--theme);
+    color:#fff;
+    border:none;
+    padding:8px 22px;
+    border-radius:25px;
+}
+.buy-btn:hover{ background:#7d1919; }
+
+/* MODAL */
+.theme-heading,.product-heading,.price-text{
+    color:var(--theme);
+    font-weight:700;
+}
+.modal-description{
+    font-size:16px;
+    line-height:1.8;
+    color:#555;
+}
+.btn-theme{
+    background:var(--theme);
+    color:#fff;
+    border:none;
+}
+.btn-theme:hover{ background:#7d1919; }
+.ribbon {
+  position: absolute;
+  top: 10px;
+  left: -12px;       
+  background: #a02222; 
+  color: white;
+  font-weight: bold;
+  font-size: 14px;   
+  padding: 8px 30px; 
+  text-align: center;
+  transform: rotate(-15deg);
+  border-radius: 0 0 12px 0; 
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+.stars {
+    color: gold; 
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+.stars {
+    color: #ffc107; /* Golden color */
+    font-size: 18px;
+    display: inline-block;
+}
+
+/* Half star */
+.half-star {
+    position: relative;
+    display: inline-block;
+    color: #e4e4e4;
+}
+
+.half-star::before {
+    content: "★"; 
+    position: absolute;
+    left: 0;
+    width: 50%; 
+    overflow: hidden;
+    color: #ffc107; 
+}
+</style>
+</head>
+<body>
+<!--  NAVBAR  -->
+<!--header-->
+  <header class="main-header shadow-sm sticky-top">
+    <!-- topbar -->
+    <div class="navbar-top-content">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">
+                    <img src="logo.png" alt="Bright World Logo" class="logo-img">
+                    <span>
+                        Bright<br>
+                        <span class="world-text">World</span>
+                    </span>
+                </div>
+            </div>
+            <div class="navbar-center">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search the Store..." class="search-input" id="productSearch" onkeyup="filterProducts()">
+                    <button class="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+            <div class="navbar-right-icons">
+                <a href="signin.html" class="icon-link">
+                    <i class="fas fa-user"></i>
+                    <span>Sign In</span>
+                </a>
+                <a href="#" class="icon-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>My Cart</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- navlinks -->
+    <div class="navbar-links-bottom">
+        <div class="navbar-links">
+            <a href="index.html">HOME</a>
+            <a href="aboutus.html">ABOUT US</a>
+            <div class="dropdown">
+                <a href="#" class="dropbtn" onclick="toggleDropdown(event)">CATEGORIES <i class="fas fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="bulb.html">Bulbs</a>
+                    <a href="spotlight.html">Spot Lights</a>
+                    <a href="decorativelight.html">Decoration Lights</a>
+                    <a href="smartlight.html">Smart Lights</a>
+                    <a href="indoorlight.html">Indoor Lights</a>
+                    <a href="outdoorlight.html">Outdoor Lights</a>
+                     <a href="lamps.html">Lamps</a>
+                </div>
+            </div>
+            <a href="gallery.html">GALLERY</a>
+            <a href="queries.html">QUERIES</a>
+            <a href="contactus.html">CONTACT US</a>
+             <a href="feedback.html">FEEDBACKS</a>
+        </div>
+    </div>
+</header>
+<!--CAROUSEL -->
+<div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/09.webp" class="d-block w-100 slider-img" alt="Lighting Product">
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS  -->
+<div class="container my-5">
+<h2 class="section-title"> SPOT LIGHTS </h2>
+
+<div class="row g-4">
+
+<!-- 1 -->
+<div class="col-lg-4 col-md-6 col-sm-12">
+<div class="card" data-title="WALL SPOT LIGHT" data-price="RS. 15,999" data-img="images/51.webp">
+        <div class="ribbon">Best Sale</div>
+<img src="images/51.webp" class="card-img-top">
+<div class="card-body text-center">
+<p class="card-title">WALL SPOT LIGHT</p>
+       <div class="stars">★★★★★</div>
+<p class="card-price">RS. 15,999</p>
+<button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="col-lg-4 col-md-6 col-sm-12">
+<div class="card" data-title="Four Way Spot light Waterproof Wall Light
+" data-price="RS. 2,999" data-img="images/52.jpg">
+<img src="images/52.jpg" class="card-img-top">
+<div class="card-body text-center">
+<p class="card-title">FOUR WAY SPOT LIGHT WATERPROOF WALL LIGHT
+</p>
+<div class="stars">
+    ★★★★<span class="half-star">★</span> 
+    <span class="rating-text">(4.5)</span>
+</div>
+<p class="card-price">RS. 2,999</p>
+<button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="col-lg-4 col-md-6 col-sm-12">
+<div class="card" data-title="RECHARGABLE MURAL SPOTLIGHT" data-price="RS. 6,999" data-img="images/53.webp">
+        <div class="ribbon">Best Sale</div>
+<img src="images/53.webp" class="card-img-top">
+<div class="card-body text-center">
+<p class="card-title"> RECHARGABLE MURAL SPOTLIGHT</p>
+       <div class="stars">★★★★★</div>
+<p class="card-price">RS. 6,999</p>
+<button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="col-lg-4 col-md-6 col-sm-12">
+<div class="card" data-title="COB LED WALL SPOTLIGHT" data-price="RS. 8,999" data-img="images/54.webp">
+<img src="images/54.webp" class="card-img-top">
+<div class="card-body text-center">
+<p class="card-title">COB LED WALL SPOTLIGHT</p>
+ <div class="stars">★★★★★</div>
+<p class="card-price">RS. 8,999</p>
+<button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="col-lg-4 col-md-6 col-sm-12">
+<div class="card" data-title="VINTAGE WALL SPOTLIGHT" data-price="RS. 9,999" data-img="images/55.avif">
+        <div class="ribbon">Best Sale</div>
+<img src="images/55.avif" class="card-img-top">
+<div class="card-body text-center">
+<p class="card-title">VINTAGE WALL SPOTLIGHT</p>
+ <div class="stars">★★★★★</div>
+<p class="card-price">RS.9,999</p>
+<button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="col-lg-4 col-md-6 col-sm-12">
+<div class="card" data-title="WIRELESS SPOTLIGHT" data-price="RS. 7,999" data-img="images/56.jpg">
+<img src="images/56.jpg" class="card-img-top">
+<div class="card-body text-center">
+<p class="card-title">WIRELESS SPOTLIGHT</p>
+ <div class="stars">★★★★★</div>
+<p class="card-price">RS. 7,999</p>
+<button class="buy-btn" data-bs-toggle="modal" data-bs-target="#productModal" onclick="loadModalContent(this)">BUY NOW</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!--MODAL -->
+<div class="modal fade" id="productModal">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title theme-heading">SPOT Lights </h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<div class="row">
+<div class="col-md-6">
+<img id="modalImage" class="img-fluid rounded">
+</div>
+<div class="col-md-6">
+<h3 id="modalHeading" class="product-heading"></h3>
+<p class="price-text">Price: <span id="modalPrice"></span></p>
+<p class="modal-description">
+BrightWorld spot lights are designed to enhance your exterior
+with premium illumination and modern style.
+</p>
+<div class="d-flex gap-2 mt-4">
+<button class="btn btn-theme"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+<button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--footer-->
+<footer class="bw-footer">
+
+    <!-- SIMPLE WAVE -->
+    <div class="simple-wave"></div>
+
+    <div class="container">
+        <div class="row">
+
+            <!-- ABOUT -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>BrightWorld</h4>
+                <p>
+                    BrightWorld Lights provides modern and stylish lighting
+                    solutions to brighten your world.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="queries.html">Queries</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Our Lights</h4>
+                <a href="decorativelight.html">Decor Lights</a>
+                <a href="bulb.html">Bulb LED Lights</a>
+                <a href="outdoorlight.html">Outdoor Lights</a>
+                <a href="indoorlight.html">Indoor Lights</a>
+                <a href="smartlight.html">Smart Lights</a>
+                <a href="spotlight.html">Spotlight Lights</a>
+                <a href="lamps.html">Lamps</a>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Stay Connected</h4>
+
+                <form class="email-form" onsubmit="goToContact(event)">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </form>
+
+                <div class="social-icons mt-3">
+                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+        <p class="copyright">
+            © 2025 BrightWorld Lights. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/jquery-3.7.1.js"></script>
+<script>
+    // --- Dropdown Toggle Function ---
+    function toggleDropdown(event) {
+        event.preventDefault(); 
+        
+        const openDropdowns = document.getElementsByClassName("dropdown-content show");
+        for (let i = 0; i < openDropdowns.length; i++) {
+            const openDropdown = openDropdowns[i];
+            if (openDropdown !== event.currentTarget.nextElementSibling) {
+                openDropdown.classList.remove('show');
+            }
+        }
+        
+        const dropdownContent = event.currentTarget.nextElementSibling;
+        dropdownContent.classList.toggle("show");
+    }
+
+    // Close the dropdown if the  clicks outside of it
+    window.onclick = function(event) {
+        if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown-content')) {
+            const dropdowns = document.getElementsByClassName("dropdown-content");
+            for (let i = 0; i < dropdowns.length; i++) {
+                const openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+    //
+function loadModalContent(btn){
+    const card = btn.closest('.card');
+    modalHeading.innerText = card.dataset.title;
+    modalPrice.innerText = card.dataset.price;
+    modalImage.src = card.dataset.img;
+}
+  // -- Footer
+function goToContact(event) {
+    event.preventDefault();
+    window.location.href = "contactus.html";
+}
+</script>
+</body>
+</html>

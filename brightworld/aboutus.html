@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us Bright World</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/bootstrap.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --primary:#a02222;
+  --bg:#f9f9f9;
+  --text:#1c1c1c;
+  --muted:#777;
+}
+
+/* GENERAL RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Manrope', sans-serif;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* HERO SECTION */
+.hero{
+  background:linear-gradient(180deg, #ffffff, #f6f6f6);
+  padding:80px 20px;
+  text-align:center;
+}
+.hero h1{
+  font-size:40px;
+  color:var(--primary);
+  margin-bottom:20px;
+}
+.hero p{
+  font-size:16px;
+  color:var(--muted);
+  max-width:700px;
+  margin:0 auto;
+  line-height:1.7;
+}
+
+/* ABOUT CONTENT */
+.about-content{
+  display:flex;
+  gap:50px;
+  padding:60px 20px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.about-content img{
+  width:450px;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.1);
+}
+.about-text{
+  max-width:500px;
+}
+.about-text h2{
+  font-size:28px;
+  margin-bottom:20px;
+  color:var(--primary);
+}
+.about-text p{
+  font-size:15px;
+  color:var(--text);
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+/* MISSION & VISION */
+.mission-vision{
+  display:flex;
+  justify-content:center;
+  padding:50px 20px;
+  flex-wrap:wrap;
+  gap:30px;
+}
+.mission-vision .box{
+  background:#fff;
+  padding:30px;
+  border-radius:20px;
+  flex:1 1 300px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.05);
+  border:2px solid transparent;
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+}
+.mission-vision .box:hover{
+  transform:translateY(-5px);
+  border:2px solid var(--primary);
+  box-shadow:0 10px 40px rgba(160,34,34,0.2);
+}
+.mission-vision .box h3{
+  color:var(--primary);
+  margin-bottom:15px;
+}
+.mission-vision .box p{
+  color:var(--text);
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* TEAM SECTION */
+.team{
+  padding:60px 20px;
+  text-align:center;
+}
+.team h2{
+  color:var(--primary);
+  margin-bottom:40px;
+  font-size:32px;
+}
+.team-members{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+.member{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  width:220px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.08);
+  border:2px solid transparent;
+  transition: transform 0.3s, border 0.3s, box-shadow 0.3s;
+}
+.member:hover{
+  border:2px solid var(--primary);
+  transform:translateY(-5px);
+  box-shadow:0 15px 50px rgba(160,34,34,0.3);
+}
+.member img{
+  width:120px;
+  border-radius:50%;
+  margin-bottom:15px;
+}
+.member h4{
+  font-size:16px;
+  margin-bottom:5px;
+  color:var(--primary);
+}
+.member p{
+  font-size:14px;
+  color:var(--muted);
+}
+/* Download Buttons Styling */
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  border: 2px solid var(--primary-color);
+}
+
+.btn-download.pdf {
+  background-color: var(--primary-color);
+  color: #fff !important;
+}
+
+.btn-download.doc {
+  background-color: transparent;
+  color: var(--primary-color) !important;
+}
+
+.btn-download:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(160, 34, 34, 0.2);
+  background-color: #861a1a;
+  color: #fff !important;
+  border-color: #861a1a;
+}
+/* NAVBAR HOVER */
+.navbar-links a:hover,
+.navbar-links .dropdown .dropbtn:hover{
+  color: var(--primary) !important;
+}
+.dropdown-content a:hover{
+  background-color: #f0f0f0; 
+  color: var(--primary); 
+}
+#topBtn{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #a02222;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  z-index: 999;
+}
+#topBtn:hover{
+  background: #7d1919;
+  transform: translateY(-4px);
+}
+</style>
+</head>
+<body>
+<header class="main-header shadow-sm sticky-top">
+  <div class="navbar-top-content">
+    <nav class="navbar">
+      <div class="navbar-left">
+        <div class="logo">
+          <img src="logo.png" alt="Bright World Logo" class="logo-img">
+          <span>Bright<br><span class="world-text">World</span></span>
+        </div>
+      </div>
+      <div class="navbar-center">
+        <div class="search-bar">
+          <input type="text" placeholder="Search the Store..." class="search-input" id="productSearch" onkeyup="filterProducts()">
+          <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar-right-icons">
+        <a href="signin.html" class="icon-link">
+          <i class="fas fa-user"></i>
+          <span>Sign In</span>
+        </a>
+        <a href="#" class="icon-link cart-link">
+          <i class="fas fa-shopping-cart"></i>
+          <span>My Cart</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div class="navbar-links-bottom">
+    <div class="navbar-links">
+      <a href="index.html">HOME</a>
+      <a href="aboutus.html">ABOUT US</a>
+      <div class="dropdown">
+        <a href="#" class="dropbtn" onclick="toggleDropdown(event)">CATEGORIES <i class="fas fa-caret-down"></i></a>
+        <div class="dropdown-content">
+          <a href="bulb.html">Bulbs</a>
+          <a href="spotlight.html">Spot Lights</a>
+          <a href="decorativelight.html">Decoration Lights</a>
+          <a href="smartlight.html">Smart Lights</a>
+          <a href="indoorlight.html">Indoor Lights</a>
+          <a href="outdoorlight.html">Outdoor Lights</a>
+          <a href="lamps.html">LAMPS</a>
+        </div>
+      </div>
+      <a href="gallery.html">GALLERY</a>
+      <a href="queries.html">QUERIES</a>
+      <a href="contactus.html">CONTACT US</a>
+      <a href="feedback.html">FEEDBACKS</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>About Bright World</h1>
+  <p>Bright World is dedicated to providing modern, stylish, and sustainable lighting solutions that brighten every home and business. We combine innovation, quality, and trust in every product we offer.</p>
+</section>
+
+<!-- ABOUT CONTENT -->
+<section class="about-content">
+  <div class="about-text">
+    <h2>Our Story</h2>
+    <p>Founded in 2022, Bright World has grown into a trusted name in modern lighting. Our mission is to transform spaces with lights that are both beautiful and functional. We believe in enhancing every moment with the perfect illumination.</p>
+    <p>We serve a wide range of customers, from homeowners to businesses, offering indoor, outdoor, smart, decorative, and professional lighting solutions.</p>
+  </div>
+  <img src="images/about-image.png" alt="Bright World Lighting">
+</section>
+
+<!-- MISSION & VISION -->
+<section class="mission-vision">
+  <div class="box">
+    <h3>Our Mission</h3>
+    <p>To provide high-quality lighting solutions that combine style, technology, and sustainability, making every space brighter and more enjoyable.</p>
+  </div>
+  <div class="box">
+    <h3>Our Vision</h3>
+    <p>To be the leading lighting brand recognized for innovation, quality, and customer satisfaction worldwide.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <h2>Meet Our Team</h2>
+  <div class="team-members">
+    <div class="member">
+      <img src="images/g2.jpg" alt="Team Member">
+      <h4>Haram Farooq</h4>
+      <p>CEO & Founder</p>
+    </div>
+    <div class="member">
+      <img src="images/g1.png" alt="Team Member">
+      <h4>Sara Ahmed</h4>
+      <p>Head of Design</p>
+    </div>
+    <div class="member">
+      <img src="images/b1.jpg" alt="Team Member">
+      <h4>Ahmed Raza</h4>
+      <p>Marketing Lead</p>
+    </div>
+    <div class="member">
+      <img src="images/g3.png" alt="Team Member">
+      <h4>Fatima Noor</h4>
+      <p>Product Manager</p>
+    </div>
+  </div>
+</section>
+<section class="download-section" style="padding: 60px 20px; text-align: center; background-color: #f0f0f0;">
+  <div class="container">
+    <h2 style="color: var(--primary-color); margin-bottom: 20px;">Download Our Details</h2>
+    <p style="margin-bottom: 30px; color: #555;">Get the complete description of Bright World and our product catalog in your preferred format.</p>
+    
+    <div class="download-buttons" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+      <a href="files/BrightWorld_Description.pdf" download class="btn-download pdf">
+        <i class="fas fa-file-pdf"></i> Download PDF
+      </a>
+      
+      <a href="files/BrightWorld_Description.docx" download class="btn-download doc">
+        <i class="fas fa-file-word"></i> Download DOCX
+      </a>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer class="bw-footer">
+
+    <!-- SIMPLE WAVE -->
+    <div class="simple-wave"></div>
+
+    <div class="container">
+        <div class="row">
+
+            <!-- ABOUT -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>BrightWorld</h4>
+                <p>
+                    BrightWorld Lights provides modern and stylish lighting
+                    solutions to brighten your world.
+                </p>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="contactus.html">Contact Us</a>
+                <a href="queries.html">Queries</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Our Lights</h4>
+                <a href="decorativelight.html">Decor Lights</a>
+                <a href="bulb.html">Bulb LED Lights</a>
+                <a href="outdoorlight.html">Outdoor Lights</a>
+                <a href="indoorlight.html">Indoor Lights</a>
+                <a href="smartlight.html">Smart Lights</a>
+                <a href="spotlight.html">Spotlight Lights</a>
+                <a href="lamps.html">Lamps</a>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <h4>Stay Connected</h4>
+
+                <form class="email-form" onsubmit="goToContact(event)">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">
+                        <i class="fa fa-search"></i> </button>
+                </form>
+
+                <div class="social-icons mt-3">
+                    <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+        <p class="copyright">
+            © 2025 BrightWorld Lights. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+<!-- SCROLL TO TOP BUTTON -->
+<button id="topBtn" title="Go to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+<script src="js/bootstrap.bundle.js"></script>
+<script>
+  function toggleDropdown(event) {
+    event.preventDefault(); 
+    const openDropdowns = document.getElementsByClassName("dropdown-content show");
+    for (let i = 0; i < openDropdowns.length; i++) {
+      const openDropdown = openDropdowns[i];
+      if (openDropdown !== event.currentTarget.nextElementSibling) {
+        openDropdown.classList.remove('show');
+      }
+    }
+    const dropdownContent = event.currentTarget.nextElementSibling;
+    dropdownContent.classList.toggle("show");
+  }
+
+  window.onclick = function(event) {
+    if (!event.target.matches('.dropbtn') && !event.target.closest('.dropdown-content')) {
+      const dropdowns = document.getElementsByClassName("dropdown-content");
+      for (let i = 0; i < dropdowns.length; i++) {
+        const openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  }
+function goToContact(event) {
+    event.preventDefault();
+    window.location.href = "contactus.html";
+  }
+  const topBtn = document.getElementById("topBtn");
+
+  window.onscroll = function(){
+    if(document.documentElement.scrollTop > 200){
+      topBtn.style.display = "flex";
+    }else{
+      topBtn.style.display = "none";
+    }
+  };
+
+  topBtn.onclick = function(){
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
+</script>
+</body>
+</html>
